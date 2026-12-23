@@ -1,0 +1,9 @@
+[package]
+name = "tricore-cpu"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+sim-core.workspace = true
+tricore-isa.workspace = true

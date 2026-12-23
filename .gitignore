@@ -1,0 +1,11 @@
+/target
+**/*.rs.bk
+.DS_Store
+
+# Locally built firmware and differential-test artifacts
+fixtures/tc375/*.elf
+fixtures/tc375/*.map
+fixtures/tc375/*.hex
+fixtures/tc375/*.srec
+fixtures/tc375/*.log
+fixtures/tc375/*.o

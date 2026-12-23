@@ -1,0 +1,105 @@
+# TC375 Stage 0 官方真实夹具清单
+# 注意：版本、SHA-256 哈希与地址均来自真实编译产物。
+# 第三方 ELF、HEX、map 与 SDK 文件默认不提交至仓库（已加入 .gitignore），验证时通过本地路径传入。
+
+[meta]
+stage = "stage-0"
+device = "TC375"
+board = "KIT_A2G_TC375_LITE"
+upstream_repo = "https://github.com/Infineon/AURIX_code_examples"
+upstream_commit = "6e5c8acaa59361d51160cc5e1e4e6715b774ce26"
+required_build_profile = "Debug"
+required_preprocessor_macros = [
+  "IFX_CFG_SSW_ENABLE_TRICORE1=0",
+  "IFX_CFG_SSW_ENABLE_TRICORE2=0",
+  "IFXCPU_CFG_ALLCORE_DONE=0x1",
+]
+
+[[fixtures]]
+id = "blinky_led"
+status = "verified_gcc_real_elf"
+upstream_path = "code_examples/Blinky_LED_1_KIT_TC375_LK"
+upstream_commit = "6e5c8acaa59361d51160cc5e1e4e6715b774ce26"
+device = "TC375"
+board = "KIT_A2G_TC375_LITE"
+toolchain = "tricore-elf-gcc (GCC) 11.3.1 20221230 (NoMore201/tricore-gcc-toolchain 11.3.1-20250101)"
+linker_script = "Lcf_Gnuc_Tricore_Tc.lsl"
+ads_version = ""
+tasking_version = ""
+illd_version = "iLLD_1_0_1_17_0"
+build_profile = "Debug (-mtc162 -O0 -g)"
+macros = [
+  "IFX_CFG_SSW_ENABLE_TRICORE1=0",
+  "IFX_CFG_SSW_ENABLE_TRICORE2=0",
+  "IFXCPU_CFG_ALLCORE_DONE=0x1",
+]
+elf_sha256 = "26da45555f44ae3b5365b5a71afb8dd535fa7a787529f3fa17b3ab8a3159a2b8"
+hex_sha256 = "1993b199af168fb79ee3d43cec584eb15dd363505b0b46e1dd3df3c92a62790d"
+e_flags = "0x00100000"
+e_entry = "0xA0000000"
+start_symbol = "0xA0000000"
+selected_entry = "0xA0000000"
+normalized_entry = "0x80000000"
+entry_segment = 18
+entry_file_offset = "0x00004DD8"
+entry_halfword = "0x0091"
+entry_override_reason = ""
+artifact_handoff = "本地未入库产物位于 fixtures/tc375/Blinky_LED_1_KIT_TC375_LK.{elf,hex}（使用官方源码 + Lcf_Gnuc_Tricore_Tc.lsl + tricore-elf-gcc 11.3.1 构建；非 ADS/TASKING 构建）。"
+
+[[fixtures]]
+id = "uart_vcom"
+status = "verified_gcc_real_elf"
+upstream_path = "code_examples/UART_VCOM_1_KIT_TC375_LK"
+upstream_commit = "6e5c8acaa59361d51160cc5e1e4e6715b774ce26"
+device = "TC375"
+board = "KIT_A2G_TC375_LITE"
+toolchain = "tricore-elf-gcc (GCC) 11.3.1 20221230 (NoMore201/tricore-gcc-toolchain 11.3.1-20250101)"
+linker_script = "Lcf_Gnuc_Tricore_Tc.lsl"
+ads_version = ""
+tasking_version = ""
+illd_version = "iLLD_1_0_1_17_0"
+build_profile = "Debug (-mtc162 -O0 -g)"
+macros = [
+  "IFX_CFG_SSW_ENABLE_TRICORE1=0",
+  "IFX_CFG_SSW_ENABLE_TRICORE2=0",
+  "IFXCPU_CFG_ALLCORE_DONE=0x1",
+]
+elf_sha256 = "26b0556763da5a7a3111e8b8ba3803f80af18cc2a59831c28dcb9dbd6e9ed042"
+hex_sha256 = "a86a97dce235b6d1260c717fbdf1a06fec060bea9875bd03e699bdb3840d0a44"
+e_flags = "0x00100000"
+e_entry = "0xA0000000"
+start_symbol = "0xA0000000"
+selected_entry = "0xA0000000"
+normalized_entry = "0x80000000"
+entry_segment = 19
+entry_file_offset = "0x00008598"
+entry_halfword = "0x0091"
+entry_override_reason = ""
+artifact_handoff = "本地未入库产物位于 fixtures/tc375/UART_VCOM_1_KIT_TC375_LK.{elf,hex}（使用官方源码 + Lcf_Gnuc_Tricore_Tc.lsl + tricore-elf-gcc 11.3.1 构建；非 ADS/TASKING 构建）。"
+
+[stage1_diff_reference]
+qemu_repo = "https://github.com/lanwailan/qemu-aurix-tc3xx.git"
+qemu_commit = "38cfb9d56ebd0c3fde8eff6cb52666263c1adcd8"
+qemu_base_rev = "9e888198363d89048baf3776b7784f2680703609"
+qemu_version_string = "QEMU emulator version 10.2.94 (v1.0.0-dirty)"
+qemu_machine = "tc37x"
+qemu_binary_sha256 = "40ac422bbe81747ce33879710467821d4cfc64918c39143661edf54cc45979e2"
+qemu_build_note = "通过 git archive 38cfb9d56ebd0c3fde8eff6cb52666263c1adcd8 engine/velasim 导出干净源码并叠加到 base QEMU 9e888198 后执行 scripts/build.sh --release 离线构建；--version 中的 -dirty 来自叠加 243 个源码文件到内层 base QEMU 仓库，不涉及宿主工作区未提交修改。"
+init_state_diff = "本机 QEMU fork 复位时将 FCX 初始化为 0x000D0280（架构复位值为 0x00000000）；DiffRunner 在第 1 步前将 QEMU FCX 归一化为 0x00000000 并在 init_notes 中显式记录。"
+
+[[diff_fixtures]]
+id = "stage1_isa_diff"
+stage = "stage-1"
+source_asm = "fixtures/tc375/stage1_isa_diff.S"
+linker_script = "fixtures/tc375/tc375_diff.ld"
+toolchain = "tricore-elf-gcc (GCC) 11.3.1 20221230 (NoMore201/tricore-gcc-toolchain 11.3.1-20250101)"
+build_commands = [
+  "tricore-elf-as -mtc162 fixtures/tc375/stage1_isa_diff.S -o stage1_isa_diff.o",
+  "tricore-elf-gcc -mcpu=tc39xx -nostdlib -nostartfiles -Wl,-n -Wl,-T,fixtures/tc375/tc375_diff.ld stage1_isa_diff.o -o fixtures/tc375/stage1_isa_diff.elf",
+]
+elf_sha256 = "f42bd504dcd60d9b0b6a8220ec48722b7f387afb3067c0fff9ee4e80f2368b47"
+expected_steps = 104
+expected_stop = "breakpoint"
+expected_pc = "0x8000015E"
+ram_regions = ["0x70000000:0x300", "0x70000EF0:0x20"]
+verify_command = "sim-cli diff --soc tc375 --elf fixtures/tc375/stage1_isa_diff.elf --qemu <qemu-system-tricore> --machine tc37x --max-steps 500 --expect-stop breakpoint --expect-steps 104 --expect-pc 0x8000015E --ram 0x70000000:0x300 --ram 0x70000EF0:0x20"

@@ -1,0 +1,14 @@
+[package]
+name = "soc-tc3xx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sim-core.workspace = true
+sim-loader.workspace = true
+tricore-cpu.workspace = true
+tricore-isa.workspace = true
+
+[dev-dependencies]
+object.workspace = true

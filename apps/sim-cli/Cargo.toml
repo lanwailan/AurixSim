@@ -1,0 +1,15 @@
+[package]
+name = "sim-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sim-core.workspace = true
+sim-debug.workspace = true
+sim-loader.workspace = true
+soc-tc3xx.workspace = true
+tricore-isa.workspace = true
+
+[dev-dependencies]
+object.workspace = true

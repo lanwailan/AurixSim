@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sim-core",
+    "crates/sim-loader",
+    "crates/sim-debug",
+    "crates/arch/tricore-isa",
+    "crates/arch/tricore-cpu",
+    "crates/soc/soc-tc3xx",
+    "apps/sim-cli",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+object = { version = "0.40.0", default-features = false, features = ["read_core", "elf"] }
+sim-core = { path = "crates/sim-core" }
+sim-loader = { path = "crates/sim-loader" }
+sim-debug = { path = "crates/sim-debug" }
+tricore-isa = { path = "crates/arch/tricore-isa" }
+tricore-cpu = { path = "crates/arch/tricore-cpu" }
+soc-tc3xx = { path = "crates/soc/soc-tc3xx" }
